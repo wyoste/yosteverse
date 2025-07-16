@@ -71,7 +71,7 @@ const portfolioItems: PortfolioItem[] = [
   },
 ];
 
-export default function PortfolioCategoryPage({ params }: { params: { category: string } }) {
+export default async function PortfolioCategoryPage({ params }: { params: { category: string } }) {
   const { category } = params;
   const filteredItems = portfolioItems.filter(
     (item) => item.category === category
@@ -82,7 +82,7 @@ export default function PortfolioCategoryPage({ params }: { params: { category: 
     technical: "My ventures into code, systems, and digital architecture.",
     music: "Compositions and sound design projects from my sonic laboratory.",
     gardening: "Experiments in botany, from terrestrial soil to otherworldly concepts."
-  }[category] || "A collection of my projects.";
+  }[category as keyof typeof categoryDescription] || "A collection of my projects.";
 
   return (
     <div className="container mx-auto p-4 md:p-8">
