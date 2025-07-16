@@ -1,65 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Download } from "lucide-react";
-import { Separator } from "@/components/ui/separator";
-
-const resumeData = {
-    name: "Yoste",
-    title: "Cosmic Explorer & Digital Alchemist",
-    contact: {
-      email: "yoste@yosteverse.com",
-      website: "yosteverse.com",
-      linkedin: "linkedin.com/in/yoste",
-    },
-    summary: "A multifaceted professional with a passion for weaving technology, music, and nature into innovative projects. Experienced in full-stack development, AI integration, and creating immersive digital experiences. Seeking to apply a unique blend of technical and creative skills to challenging problems.",
-    experience: [
-      {
-        title: "Lead Nebula Engineer",
-        company: "Celestial Systems Inc.",
-        period: "2020 - Present",
-        duties: [
-          "Architected and developed a real-time data visualization platform for cosmic phenomena.",
-          "Integrated a GenAI-powered suggestion engine, improving user engagement by 40%.",
-          "Led a cross-functional team of engineers and designers to launch the YosteVerse portal.",
-        ],
-      },
-      {
-        title: "Sonic Botanist",
-        company: "Bio-Harmonix Labs",
-        period: "2018 - 2020",
-        duties: [
-            "Researched the effects of sound frequencies on plant growth, leading to a patented bio-acoustic stimulation technique.",
-            "Composed and produced 'Echoes of Saturn,' an album of ambient music designed to promote plant vitality.",
-            "Engineered hydroponic systems for contained, sustainable agriculture.",
-        ],
-      },
-    ],
-    skills: [
-      "TypeScript",
-      "Next.js",
-      "React",
-      "GenAI",
-      "Python",
-      "Node.js",
-      "TailwindCSS",
-      "Ableton Live",
-      "Sound Design",
-      "Botany",
-      "Hydroponics",
-      "Agile Methodologies",
-    ],
-    education: {
-      degree: "Master of Science in Computational Astrophysics",
-      university: "Intergalactic University of Kepler-186f",
-      year: "2018",
-    },
-};
-
 
 export default function ResumePage() {
   return (
-    <div className="container mx-auto p-4 md:p-8">
-      <header className="mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <div className="container mx-auto p-4 md:p-8 flex flex-col h-[calc(100vh-4rem)]">
+      <header className="mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 flex-shrink-0">
         <div>
             <h1 className="font-headline text-4xl md:text-5xl font-bold mb-2">My Resume</h1>
             <p className="text-muted-foreground text-lg">A snapshot of my professional journey and skills.</p>
@@ -72,75 +18,17 @@ export default function ResumePage() {
         </Button>
       </header>
       
-      <Card>
-        <CardContent className="p-6 md:p-8">
-            <div className="w-full bg-card text-card-foreground">
-                {/* Header */}
-                <div className="text-center mb-8">
-                    <h2 className="text-4xl font-headline font-bold">{resumeData.name}</h2>
-                    <p className="text-xl text-primary">{resumeData.title}</p>
-                    <div className="flex justify-center gap-4 mt-2 text-sm text-muted-foreground">
-                        <span>{resumeData.contact.email}</span>
-                        <span>|</span>
-                        <span>{resumeData.contact.website}</span>
-                        <span>|</span>
-                        <span>{resumeData.contact.linkedin}</span>
-                    </div>
-                </div>
-
-                {/* Summary */}
-                <section className="mb-8">
-                    <p className="text-center">{resumeData.summary}</p>
-                </section>
-                
-                <Separator className="my-8" />
-
-                {/* Experience */}
-                <section className="mb-8">
-                    <h3 className="font-headline text-2xl font-bold mb-4">Experience</h3>
-                    <div className="space-y-6">
-                        {resumeData.experience.map(job => (
-                            <div key={job.title}>
-                                <div className="flex justify-between items-baseline mb-1">
-                                    <h4 className="font-bold text-lg text-primary">{job.title}</h4>
-                                    <span className="text-sm text-muted-foreground">{job.period}</span>
-                                </div>
-                                <p className="font-semibold mb-2">{job.company}</p>
-                                <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                                    {job.duties.map((duty, i) => <li key={i}>{duty}</li>)}
-                                </ul>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-
-                <Separator className="my-8" />
-
-                {/* Skills */}
-                <section className="mb-8">
-                    <h3 className="font-headline text-2xl font-bold mb-4">Skills</h3>
-                    <div className="flex flex-wrap gap-2">
-                        {resumeData.skills.map(skill => (
-                            <div key={skill} className="bg-secondary text-secondary-foreground text-sm font-medium px-3 py-1 rounded-full">
-                                {skill}
-                            </div>
-                        ))}
-                    </div>
-                </section>
-
-                <Separator className="my-8" />
-
-                {/* Education */}
-                <section>
-                    <h3 className="font-headline text-2xl font-bold mb-4">Education</h3>
-                     <div>
-                        <h4 className="font-bold text-lg">{resumeData.education.degree}</h4>
-                        <p className="text-muted-foreground">{resumeData.education.university} - {resumeData.education.year}</p>
-                    </div>
-                </section>
-            </div>
-        </CardContent>
-      </Card>
+      <div className="flex-grow">
+        <Card className="h-full">
+          <CardContent className="p-2 h-full">
+            <iframe
+                src="/resume.pdf"
+                className="w-full h-full border-0 rounded-lg"
+                title="Resume"
+            />
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
