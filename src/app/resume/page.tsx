@@ -21,11 +21,16 @@ export default function ResumePage() {
       <div className="flex-grow">
         <Card className="h-full">
           <CardContent className="p-2 h-full">
-            <iframe
-                src="/resume.pdf"
+            <object
+                data="/resume.pdf"
+                type="application/pdf"
                 className="w-full h-full border-0 rounded-lg"
-                title="Resume"
-            />
+                aria-label="Resume PDF"
+            >
+                <p className="p-4 text-center text-muted-foreground">
+                    It appears your browser does not support embedding PDFs. You can <a href="/resume.pdf" download className="text-primary underline">download the PDF</a> instead.
+                </p>
+            </object>
           </CardContent>
         </Card>
       </div>
