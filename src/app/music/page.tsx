@@ -37,12 +37,24 @@ function SpotifyIcon(props: React.SVGProps<SVGSVGElement>) {
   }
 
 async function getMusicTracks(): Promise<MusicTrack[]> {
-    const musicDir = path.join(process.cwd(), 'public', 'my-music');
+    const musicDir = path.join(process.cwd(), 'public', 'My Music');
+    const artDir = path.join(process.cwd(), 'public', 'album-art');
+    const placeholderArt = "https://placehold.co/400x400.png";
+
+    let artFiles: Set<string>;
+    try {
+        const files = await fs.readdir(artDir);
+        artFiles = new Set(files);
+    } catch (error) {
+        console.warn("Could not read 'public/album-art' directory. It might not exist. Using placeholders.", error);
+        artFiles = new Set();
+    }
+
     try {
         const files = await fs.readdir(musicDir);
         const audioFiles = files.filter(file => file.endsWith('.mp3') || file.endsWith('.wav'));
 
-        return audioFiles.map(file => {
+        const tracks = audioFiles.map(file => {
             const title = file
                 .replace(/\.(mp3|wav)$/i, '')
                 .replace(/[-_]/g, ' ')
@@ -51,17 +63,22 @@ async function getMusicTracks(): Promise<MusicTrack[]> {
             const fileExtension = path.extname(file).toLowerCase();
             const audioType = fileExtension === '.mp3' ? 'audio/mpeg' : 'audio/wav';
 
+            const possibleArtFiles = ['.png', '.jpg', '.jpeg', '.webp'].map(ext => `${title}${ext}`);
+            const foundArtFile = possibleArtFiles.find(artFile => artFiles.has(artFile));
+            const imageUrl = foundArtFile ? `/album-art/${foundArtFile}` : placeholderArt;
+
             return {
                 title,
                 artist: "Yoste",
-                imageUrl: "https://placehold.co/400x400.png",
-                audioUrl: `/my-music/${file}`,
+                imageUrl,
+                audioUrl: `/My Music/${file}`,
                 hint: "abstract music",
                 type: audioType
             };
         });
+        return tracks;
     } catch (error) {
-        console.warn("Could not read 'public/my-music' directory. It might not exist or is empty.", error);
+        console.warn("Could not read 'public/My Music' directory. It might not exist or is empty.", error);
         return [];
     }
 }
@@ -124,7 +141,8 @@ export default async function MusicPage() {
           <CardHeader>
             <CardTitle className="text-2xl font-semibold">No music found</CardTitle>
             <CardDescription className="text-muted-foreground mt-2">
-              Add some MP3 or WAV files to the <code className="bg-muted px-1 py-0.5 rounded">public/my-music</code> folder to see them here.
+              Add some MP3 or WAV files to the <code className="bg-muted px-1 py-0.5 rounded">public/My Music</code> folder to see them here.
+              To add album art, create a <code className="bg-muted px-1 py-0.5 rounded">public/album-art</code> folder and add images with names matching the song titles.
             </CardDescription>
           </CardHeader>
         </Card>
