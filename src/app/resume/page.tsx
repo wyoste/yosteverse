@@ -54,9 +54,11 @@ export default function ResumePage() {
             <h1 className="font-headline text-4xl md:text-5xl font-bold mb-2">My Resume</h1>
             <p className="text-muted-foreground text-lg">A snapshot of my professional journey and skills.</p>
         </div>
-        <Button disabled>
-            <Download />
-            Download PDF (Coming Soon)
+        <Button asChild>
+          <a href="/resume.pdf" download>
+            <Download className="mr-2 h-4 w-4" />
+            Download PDF
+          </a>
         </Button>
       </header>
       
