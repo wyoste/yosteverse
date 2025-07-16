@@ -106,7 +106,7 @@ export function ChatWidget() {
                 <CardHeader className="flex flex-row items-start justify-between">
                   <div>
                     <CardTitle className="font-headline flex items-center gap-2">
-                      <Bot className="text-primary" /> Yoste-Bot
+                      <Bot className="text-primary" /> aWHY
                     </CardTitle>
                     <CardDescription>Your personal content guide</CardDescription>
                   </div>
@@ -214,7 +214,7 @@ export function ChatWidget() {
                 </Button>
             </TooltipTrigger>
             <TooltipContent side="left">
-                <p>Chat with Yoste-Bot</p>
+                <p>Chat with aWHY</p>
             </TooltipContent>
         </Tooltip>
       </div>
