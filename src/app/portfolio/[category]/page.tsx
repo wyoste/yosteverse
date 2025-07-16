@@ -71,7 +71,7 @@ const portfolioItems: PortfolioItem[] = [
   },
 ];
 
-export default async function PortfolioCategoryPage({ params }: { params: { category: string } }) {
+export default function PortfolioCategoryPage({ params }: { params: { category: string } }) {
   const { category } = params;
   const filteredItems = portfolioItems.filter(
     (item) => item.category === category
