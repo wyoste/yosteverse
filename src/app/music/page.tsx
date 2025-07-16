@@ -11,6 +11,7 @@ type MusicTrack = {
   imageUrl: string;
   audioUrl: string;
   hint: string;
+  type: string;
 };
 
 function SpotifyIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -39,20 +40,24 @@ async function getMusicTracks(): Promise<MusicTrack[]> {
     const musicDir = path.join(process.cwd(), 'public', 'my-music');
     try {
         const files = await fs.readdir(musicDir);
-        const mp3Files = files.filter(file => file.endsWith('.mp3'));
+        const audioFiles = files.filter(file => file.endsWith('.mp3') || file.endsWith('.wav'));
 
-        return mp3Files.map(file => {
+        return audioFiles.map(file => {
             const title = file
-                .replace('.mp3', '')
+                .replace(/\.(mp3|wav)$/i, '')
                 .replace(/[-_]/g, ' ')
                 .replace(/\b\w/g, l => l.toUpperCase());
+            
+            const fileExtension = path.extname(file).toLowerCase();
+            const audioType = fileExtension === '.mp3' ? 'audio/mpeg' : 'audio/wav';
 
             return {
                 title,
                 artist: "Yoste",
                 imageUrl: "https://placehold.co/400x400.png",
                 audioUrl: `/my-music/${file}`,
-                hint: "abstract music"
+                hint: "abstract music",
+                type: audioType
             };
         });
     } catch (error) {
@@ -101,11 +106,11 @@ export default async function MusicPage() {
               </CardHeader>
               <CardContent className="flex-grow flex flex-col justify-end">
                   <audio controls className="w-full mb-4">
-                    <source src={track.audioUrl} type="audio/mpeg" />
+                    <source src={track.audioUrl} type={track.type} />
                     Your browser does not support the audio element.
                   </audio>
                   <Button asChild variant="outline" className="w-full">
-                      <a href={track.audioUrl} download={`${track.title}.mp3`}>
+                      <a href={track.audioUrl} download>
                           <Download className="mr-2 h-4 w-4" />
                           Download
                       </a>
@@ -119,7 +124,7 @@ export default async function MusicPage() {
           <CardHeader>
             <CardTitle className="text-2xl font-semibold">No music found</CardTitle>
             <CardDescription className="text-muted-foreground mt-2">
-              Add some MP3 files to the <code className="bg-muted px-1 py-0.5 rounded">public/my-music</code> folder to see them here.
+              Add some MP3 or WAV files to the <code className="bg-muted px-1 py-0.5 rounded">public/my-music</code> folder to see them here.
             </CardDescription>
           </CardHeader>
         </Card>
