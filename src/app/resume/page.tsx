@@ -1,50 +1,60 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Download } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 const resumeData = {
-  name: "Yoste",
-  title: "Creative Technologist & Sonic Architect",
-  contact: {
-    email: "hello@yosteverse.com",
-    website: "yosteverse.com",
-    linkedin: "linkedin.com/in/yoste",
-  },
-  summary: "A multidisciplinary creative with a passion for building at the intersection of technology, art, and nature. Proven ability to architect and develop full-stack applications, compose immersive soundscapes, and engineer novel solutions for complex problems. Seeking to apply a unique blend of technical and artistic skills to create meaningful and innovative experiences.",
-  experience: [
-    {
-      title: "Lead Nebula Engineer",
-      company: "Stardust Collective",
-      period: "2020 - Present",
-      duties: [
-        "Architected and developed a real-time data visualization platform for cosmic phenomena using Next.js, WebSockets, and D3.js.",
-        "Led the development of an AI-powered content suggestion engine, improving user engagement by 40%.",
-        "Composed and produced the award-winning score for the indie film 'The Last Botanist'."
-      ]
+    name: "Yoste",
+    title: "Cosmic Explorer & Digital Alchemist",
+    contact: {
+      email: "yoste@yosteverse.com",
+      website: "yosteverse.com",
+      linkedin: "linkedin.com/in/yoste",
     },
-    {
-      title: "Bio-Systems Designer",
-      company: "Gaia Synthetics",
-      period: "2018 - 2020",
-      duties: [
-        "Engineered a closed-loop hydroponic system optimized for zero-gravity environments.",
-        "Pioneered research into bioluminescent flora, successfully integrating CRISPR-Cas9 for genetic expression.",
-        "Designed sustainable agricultural solutions for off-world colonies."
-      ]
-    }
-  ],
-  skills: [
-    "TypeScript", "React / Next.js", "Node.js", "GenAI & LLMs",
-    "Python", "TailwindCSS", "SQL & NoSQL", "CI/CD",
-    "Ableton Live", "Music Composition", "Sound Design", "Botany & Hydroponics"
-  ],
-  education: {
-    degree: "Master of Science in Sonic Arts & Computational Creativity",
-    university: "University of Neo-Kyoto",
-    year: "2018"
-  }
-}
+    summary: "A multifaceted professional with a passion for weaving technology, music, and nature into innovative projects. Experienced in full-stack development, AI integration, and creating immersive digital experiences. Seeking to apply a unique blend of technical and creative skills to challenging problems.",
+    experience: [
+      {
+        title: "Lead Nebula Engineer",
+        company: "Celestial Systems Inc.",
+        period: "2020 - Present",
+        duties: [
+          "Architected and developed a real-time data visualization platform for cosmic phenomena.",
+          "Integrated a GenAI-powered suggestion engine, improving user engagement by 40%.",
+          "Led a cross-functional team of engineers and designers to launch the YosteVerse portal.",
+        ],
+      },
+      {
+        title: "Sonic Botanist",
+        company: "Bio-Harmonix Labs",
+        period: "2018 - 2020",
+        duties: [
+            "Researched the effects of sound frequencies on plant growth, leading to a patented bio-acoustic stimulation technique.",
+            "Composed and produced 'Echoes of Saturn,' an album of ambient music designed to promote plant vitality.",
+            "Engineered hydroponic systems for contained, sustainable agriculture.",
+        ],
+      },
+    ],
+    skills: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "GenAI",
+      "Python",
+      "Node.js",
+      "TailwindCSS",
+      "Ableton Live",
+      "Sound Design",
+      "Botany",
+      "Hydroponics",
+      "Agile Methodologies",
+    ],
+    education: {
+      degree: "Master of Science in Computational Astrophysics",
+      university: "Intergalactic University of Kepler-186f",
+      year: "2018",
+    },
+};
+
 
 export default function ResumePage() {
   return (
