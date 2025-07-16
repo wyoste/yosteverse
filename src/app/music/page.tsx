@@ -1,8 +1,17 @@
 import Image from "next/image";
-import Link from "next/link";
+import fs from "fs/promises";
+import path from "path";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Download, Music2 } from "lucide-react";
+
+type MusicTrack = {
+  title: string;
+  artist: string;
+  imageUrl: string;
+  audioUrl: string;
+  hint: string;
+};
 
 function SpotifyIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -26,42 +35,35 @@ function SpotifyIcon(props: React.SVGProps<SVGSVGElement>) {
     )
   }
 
-const musicTracks = [
-  {
-    title: "Cosmic Drift",
-    artist: "Yoste",
-    duration: "3:45",
-    imageUrl: "https://placehold.co/400x400.png",
-    audioUrl: "/music/track1.mp3",
-    hint: "galaxy stars"
-  },
-  {
-    title: "Starlight Echoes",
-    artist: "Yoste",
-    duration: "4:12",
-    imageUrl: "https://placehold.co/400x400.png",
-    audioUrl: "/music/track2.mp3",
-    hint: "nebula space"
-  },
-  {
-    title: "Nebula Garden",
-    artist: "Yoste",
-    duration: "5:02",
-    imageUrl: "https://placehold.co/400x400.png",
-    audioUrl: "/music/track3.mp3",
-    hint: "planet surreal"
-  },
-  {
-    title: "Orion's Belt",
-    artist: "Yoste",
-    duration: "2:58",
-    imageUrl: "https://placehold.co/400x400.png",
-    audioUrl: "/music/track4.mp3",
-    hint: "constellation night"
-  },
-];
+async function getMusicTracks(): Promise<MusicTrack[]> {
+    const musicDir = path.join(process.cwd(), 'public', 'my-music');
+    try {
+        const files = await fs.readdir(musicDir);
+        const mp3Files = files.filter(file => file.endsWith('.mp3'));
 
-export default function MusicPage() {
+        return mp3Files.map(file => {
+            const title = file
+                .replace('.mp3', '')
+                .replace(/[-_]/g, ' ')
+                .replace(/\b\w/g, l => l.toUpperCase());
+
+            return {
+                title,
+                artist: "Yoste",
+                imageUrl: "https://placehold.co/400x400.png",
+                audioUrl: `/my-music/${file}`,
+                hint: "abstract music"
+            };
+        });
+    } catch (error) {
+        console.warn("Could not read 'public/my-music' directory. It might not exist or is empty.", error);
+        return [];
+    }
+}
+
+export default async function MusicPage() {
+  const musicTracks = await getMusicTracks();
+
   return (
     <div className="container mx-auto p-4 md:p-8">
       <header className="mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -77,40 +79,51 @@ export default function MusicPage() {
         </Button>
       </header>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {musicTracks.map((track) => (
-          <Card key={track.title} className="flex flex-col overflow-hidden">
-            <div className="relative aspect-square w-full">
-              <Image 
-                src={track.imageUrl} 
-                alt={track.title}
-                data-ai-hint={track.hint}
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                 <Music2 className="w-16 h-16 text-white/50"/>
+      {musicTracks.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {musicTracks.map((track) => (
+            <Card key={track.title} className="flex flex-col overflow-hidden">
+              <div className="relative aspect-square w-full">
+                <Image 
+                  src={track.imageUrl} 
+                  alt={track.title}
+                  data-ai-hint={track.hint}
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                   <Music2 className="w-16 h-16 text-white/50"/>
+                </div>
               </div>
-            </div>
-            <CardHeader>
-              <CardTitle>{track.title}</CardTitle>
-              <CardDescription>{track.artist} - {track.duration}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-grow flex flex-col justify-end">
-                <audio controls className="w-full mb-4">
-                  <source src={track.audioUrl} type="audio/mpeg" />
-                  Your browser does not support the audio element.
-                </audio>
-                <Button asChild variant="outline" className="w-full">
-                    <a href={track.audioUrl} download={`${track.title}.mp3`}>
-                        <Download className="mr-2 h-4 w-4" />
-                        Download
-                    </a>
-                </Button>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+              <CardHeader>
+                <CardTitle>{track.title}</CardTitle>
+                <CardDescription>{track.artist}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow flex flex-col justify-end">
+                  <audio controls className="w-full mb-4">
+                    <source src={track.audioUrl} type="audio/mpeg" />
+                    Your browser does not support the audio element.
+                  </audio>
+                  <Button asChild variant="outline" className="w-full">
+                      <a href={track.audioUrl} download={`${track.title}.mp3`}>
+                          <Download className="mr-2 h-4 w-4" />
+                          Download
+                      </a>
+                  </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <Card className="text-center py-16">
+          <CardHeader>
+            <CardTitle className="text-2xl font-semibold">No music found</CardTitle>
+            <CardDescription className="text-muted-foreground mt-2">
+              Add some MP3 files to the <code className="bg-muted px-1 py-0.5 rounded">public/my-music</code> folder to see them here.
+            </CardDescription>
+          </CardHeader>
+        </Card>
+      )}
     </div>
   );
 }
