@@ -41,6 +41,9 @@ export default function Home() {
             <Button size="lg" variant="outline" asChild>
                 <Link href="/resume">View Resume</Link>
             </Button>
+            <Button size="lg" variant="secondary" asChild>
+                <Link href="/yoste">Open Yoste Hub</Link>
+            </Button>
         </div>
       </div>
     </main>
